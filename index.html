@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Diabetes Predictor</title>
+  <style>
+    body { font-family: sans-serif; max-width: 420px; margin: 40px auto; }
+    label { display: block; margin-top: 10px; }
+    input { width: 100%; padding: 6px; }
+    button { margin-top: 16px; padding: 8px 16px; }
+    .result { margin-top: 20px; padding: 12px; background: #eef; }
+  </style>
+</head>
+<body>
+  <h2>Diabetes Predictor</h2>
+  <form method="post">
+    {% for f in features %}
+      <label>{{ f }}
+        <input name="{{ f }}" type="number" step="any" required
+               value="{{ request.form.get(f, '') }}">
+      </label>
+    {% endfor %}
+    <button type="submit">Predict</button>
+  </form>
+
+  {% if result %}
+    <div class="result">
+      <b>{{ result }}</b> — probability of diabetes: {{ prob }}%
+    </div>
+  {% endif %}
+</body>
+</html>
